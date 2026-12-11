@@ -1,0 +1,25 @@
+* {
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+
+
+
+header{
+    background-color: #fd9f69;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    height: 45px;
+   font-size: 10px;
+
+}
+
+body{
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f26d2a;
+}
