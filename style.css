@@ -5,6 +5,39 @@
     padding: 0;
 }
 
+main {
+    display: flex;
+    justify-content: center;
+}
+
+.card{
+    margin: 10px;
+}
+
+.card-imovel1, .card-imovel2, .card-imovel3 {
+    background-color: #e8a888;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+    width: 300px;
+    height: auto;
+    overflow: hidden;
+    
+}
+
+.img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.section-imovel{
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
 header{
     background-color: #fd9f69;
     padding-top: 5px;
@@ -18,30 +51,18 @@ h1{
     color: #3c3636;
     font-size: 25px;
 }
-
-
-
 body{
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #f26d2a;
+    background-color: #ed792b;
 }
-.card-imovel {
-    background-color: #e8a888;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    padding: 10px;
-    margin-bottom: 10px;
-    width: 300px;
-    height: auto;
-    display: grid;
-    overflow: hidden;
+
+.button{
+    margin-top: 15px;
     
 }
 
-.img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 5px;
+.button2{
+    margin-top: 45px;
 }
