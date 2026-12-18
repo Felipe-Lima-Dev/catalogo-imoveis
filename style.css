@@ -32,8 +32,9 @@ main {
     border-radius: 5px;
 }
 
-.section-imovel{
+.imoveis-container {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     margin-top: 50px;
 }
