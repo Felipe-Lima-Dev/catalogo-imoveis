@@ -1,4 +1,4 @@
-let imoveis = [
+const imoveisIniciais = [
     {
         id: 1,
         titulo: "Apartamento Luxo",
@@ -24,6 +24,12 @@ let imoveis = [
         imagem: "cobertura_moderna.jpg"
     }
 ];
+
+let imoveis = JSON.parse(localStorage.getItem("imoveis")) || imoveisIniciais;
+
+function salvarImoveis(){
+    localStorage.setItem("catalogoImoveis", JSON.stringify(imoveis));
+}
 
 const form = document.querySelector("#formulario");
 
