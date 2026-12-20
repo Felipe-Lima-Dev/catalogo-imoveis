@@ -12,9 +12,10 @@ main {
 
 .card{
     margin: 10px;
-}
-
-.card-imovel1, .card-imovel2, .card-imovel3 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 50px;
     background-color: #e8a888;
     border: 1px solid #ccc;
     border-radius: 10px;
@@ -23,8 +24,8 @@ main {
     width: 300px;
     height: auto;
     overflow: hidden;
-    
 }
+
 
 .img {
     max-width: 100%;
@@ -32,7 +33,7 @@ main {
     border-radius: 5px;
 }
 
-.imoveis-container {
+.section-imovel{
     display: flex;
     flex-wrap: wrap;
     justify-content: center;

@@ -26,11 +26,11 @@
             </div>
             <div>
                 <label for="preco">Preço:</label>
-                <input type="text" id="preco" name="preco" placeholder="Preço do imóvel" required>
+                <input type="number" id="preco" name="preco" min="1" step="0.01" placeholder="Preço do imóvel" required>
             </div>
             <div>
                 <label for="quarto">Número de Quartos:</label>
-                <input type="number" id="quarto" name="quarto" placeholder="Número de quartos" required>
+                <input type="number" id="quarto" name="quarto" min="1" step="1" placeholder="Número de quartos" required>
             </div>
             <div>
                 <label for="imagem">URL da Imagem:</label>
@@ -41,7 +41,7 @@
         </form>
     </section>
 <!-- Seção de listagem de imóveis -->
-    <section class="imoveis-container"> <br> 
+    <section class="section-imovel imoveis-container"> <br> 
         <article class="card card-imovel1">
         <div> 
             <h2>Imóvel 1</h2>
@@ -87,5 +87,3 @@
 <script src="script.js"></script> 
 </body>
 </html>
-
-<!--Sites de inspiração QuintoAndar/ZapImoveis/VivaReal-->
