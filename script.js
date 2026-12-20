@@ -98,3 +98,11 @@ form.addEventListener("submit", function (event) {
     exibirImoveis();
     form.reset();
 });
+
+function excluirImovel(id) {
+    imoveis = imoveis.filter(imovel => imovel.id !== id);
+    salvarNoLocalStorage();
+    exibirImoveis();
+}
+
+document.addEventListener("DOMContentLoaded", exibirImoveis);
