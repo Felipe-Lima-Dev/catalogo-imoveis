@@ -31,49 +31,33 @@ function salvarImoveis(){
     localStorage.setItem("catalogoImoveis", JSON.stringify(imoveis));
 }
 
-const form = document.querySelector("#formulario");
-
- form.addEventListener("submit", function(event) {
-    event.preventDefault();
- });
-
-
 function exibirImoveis() {
-    const container = document.querySelector(".imoveis-container");
+    const container = document.querySelector(".imoveis-container")
     container.innerHTML = "";
 
-    imoveis.forEach(imovel => {
-        const imovelDiv = document.createElement("div");
-        imovelDiv.classList.add("imovel");
+    if (imoveis.length === 0) {
+        container.innerHTML = "<p>Nenhum imóvel cadastrado ainda</p>";
+        return;
+    }
 
-        const imagem = document.createElement("img");
-        imagem.src = imovel.imagem;
-        imagem.alt = imovel.titulo;
+    imoveis.forEach((imovel, index) => {
+        const precoFormatado = Number(imovel.preco).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
 
-        const titulo = document.createElement("h2");
-        titulo.textContent = imovel.titulo;
-
-        const bairro = document.createElement("p");
-        bairro.textContent = imovel.bairro;
-
-        const preco = document.createElement("p");
-        preco.textContent = `Preço: R$ ${imovel.preco.toLocaleString('pt-BR')}`;
-
-        const quarto = document.createElement("p");
-        quarto.textContent = `Quartos: ${imovel.quarto}`;
-
-        imovelDiv.appendChild(imagem);
-        imovelDiv.appendChild(titulo);
-        imovelDiv.appendChild(bairro);
-        imovelDiv.appendChild(preco);
-        imovelDiv.appendChild(quarto);
-
-        container.appendChild(imovelDiv);
+        container.innerHTML += `
+            <article class="card card-imovel${index + 1}">
+                <div>
+                    <h2>Imóvel ${index + 1}</h2>
+                    <img class="img" src="${imovel.imagem}" alt="Imagem do ${imovel.titulo}">
+                    <p>${imovel.titulo}</p>
+                    <p>Bairro: ${imovel.bairro}</p>
+                    <p>${precoFormatado}</p>
+                    <p>${imovel.quarto} quartos</p>
+                    <button class="button button${index + 1}" type="button" onclick="excluirImovel(${imovel.id})">Excluir</button>
+                </div>
+            </article>
+        `;
     });
 }
-
-document.addEventListener("DOMContentLoaded", exibirImoveis);
-
-
-console.log(imoveis[0].titulo);
-
