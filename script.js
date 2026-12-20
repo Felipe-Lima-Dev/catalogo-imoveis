@@ -25,10 +25,10 @@ const imoveisIniciais = [
     }
 ];
 
-let imoveis = JSON.parse(localStorage.getItem("imoveis")) || imoveisIniciais;
+let imoveis = JSON.parse(localStorage.getItem("catalogoImoveisAtual")) || imoveisIniciais;
 
 function salvarNoLocalStorage(){
-    localStorage.setItem("catalogoImoveis", JSON.stringify(imoveis));
+    localStorage.setItem("catalogoImoveisAtual", JSON.stringify(imoveis));
 }
 
 function exibirImoveis() {
