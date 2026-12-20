@@ -27,7 +27,7 @@ const imoveisIniciais = [
 
 let imoveis = JSON.parse(localStorage.getItem("imoveis")) || imoveisIniciais;
 
-function salvarImoveis(){
+function salvarNoLocalStorage(){
     localStorage.setItem("catalogoImoveis", JSON.stringify(imoveis));
 }
 
@@ -61,3 +61,40 @@ function exibirImoveis() {
         `;
     });
 }
+
+const form = document.querySelector("#formulario");
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const urlImagem = document.querySelector("#imagem").value.trim();
+    
+    const novoImovel = {
+        id: Date.now(), 
+        titulo: document.querySelector("#titulo").value.trim(),
+        bairro: document.querySelector("#bairro").value.trim(),
+        preco: Number(document.querySelector("#preco").value),
+        quarto: Number(document.querySelector("#quarto").value),
+        imagem: urlImagem || "https://cdn.pixabay.com/photo/2016/11/18/17/46/house-1836070_640.jpg"
+        
+    };
+    
+    if (!novoImovel.titulo || !novoImovel.bairro) {
+        alert("Por favor, preencha todos os campos obrigatórios.");
+        return;
+    }
+
+    if (isNaN(novoImovel.preco) || novoImovel.preco <= 0) {
+        alert("Por favor, informe um preço válido maior que zero.");
+        return;
+    }
+    if (isNaN(novoImovel.quarto) || novoImovel.quarto <= 0 || !Number.isInteger(novoImovel.quarto)) {
+        alert("Por favor, informe um número válido de quartos.");
+        return;
+    }
+
+    imoveis.push(novoImovel);
+    salvarNoLocalStorage();
+    exibirImoveis();
+    form.reset();
+});
