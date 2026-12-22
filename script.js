@@ -1,4 +1,4 @@
-const imoveisIniciais = [
+let imoveis = [
     {
         id: 1,
         titulo: "Apartamento Luxo",
@@ -25,84 +25,49 @@ const imoveisIniciais = [
     }
 ];
 
-let imoveis = JSON.parse(localStorage.getItem("catalogoImoveisAtual")) || imoveisIniciais;
+const form = document.querySelector("#formulario");
 
-function salvarNoLocalStorage(){
-    localStorage.setItem("catalogoImoveisAtual", JSON.stringify(imoveis));
-}
+ form.addEventListener("submit", function(event) {
+    event.preventDefault();
+ });
+
 
 function exibirImoveis() {
-    const container = document.querySelector(".imoveis-container")
+    const container = document.querySelector(".imoveis-container");
     container.innerHTML = "";
 
-    if (imoveis.length === 0) {
-        container.innerHTML = "<p>Nenhum imóvel cadastrado ainda</p>";
-        return;
-    }
+    imoveis.forEach(imovel => {
+        const imovelDiv = document.createElement("div");
+        imovelDiv.classList.add("imovel");
 
-    imoveis.forEach((imovel, index) => {
-        const precoFormatado = Number(imovel.preco).toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
+        const imagem = document.createElement("img");
+        imagem.src = imovel.imagem;
+        imagem.alt = imovel.titulo;
 
-        container.innerHTML += `
-            <article class="card card-imovel${index + 1}">
-                <div>
-                    <h2>Imóvel ${index + 1}</h2>
-                    <img class="img" src="${imovel.imagem}" alt="Imagem do ${imovel.titulo}">
-                    <p>${imovel.titulo}</p>
-                    <p>Bairro: ${imovel.bairro}</p>
-                    <p>${precoFormatado}</p>
-                    <p>${imovel.quarto} quartos</p>
-                    <button class="button button${index + 1}" type="button" onclick="excluirImovel(${imovel.id})">Excluir</button>
-                </div>
-            </article>
-        `;
+        const titulo = document.createElement("h2");
+        titulo.textContent = imovel.titulo;
+
+        const bairro = document.createElement("p");
+        bairro.textContent = imovel.bairro;
+
+        const preco = document.createElement("p");
+        preco.textContent = `Preço: R$ ${imovel.preco.toLocaleString('pt-BR')}`;
+
+        const quarto = document.createElement("p");
+        quarto.textContent = `Quartos: ${imovel.quarto}`;
+
+        imovelDiv.appendChild(imagem);
+        imovelDiv.appendChild(titulo);
+        imovelDiv.appendChild(bairro);
+        imovelDiv.appendChild(preco);
+        imovelDiv.appendChild(quarto);
+
+        container.appendChild(imovelDiv);
     });
 }
 
-const form = document.querySelector("#formulario");
-
-form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const urlImagem = document.querySelector("#imagem").value.trim();
-    
-    const novoImovel = {
-        id: Date.now(), 
-        titulo: document.querySelector("#titulo").value.trim(),
-        bairro: document.querySelector("#bairro").value.trim(),
-        preco: Number(document.querySelector("#preco").value),
-        quarto: Number(document.querySelector("#quarto").value),
-        imagem: urlImagem || "https://cdn.pixabay.com/photo/2016/11/18/17/46/house-1836070_640.jpg"
-        
-    };
-    
-    if (!novoImovel.titulo || !novoImovel.bairro) {
-        alert("Por favor, preencha todos os campos obrigatórios.");
-        return;
-    }
-
-    if (isNaN(novoImovel.preco) || novoImovel.preco <= 0) {
-        alert("Por favor, informe um preço válido maior que zero.");
-        return;
-    }
-    if (isNaN(novoImovel.quarto) || novoImovel.quarto <= 0 || !Number.isInteger(novoImovel.quarto)) {
-        alert("Por favor, informe um número válido de quartos.");
-        return;
-    }
-
-    imoveis.push(novoImovel);
-    salvarNoLocalStorage();
-    exibirImoveis();
-    form.reset();
-});
-
-function excluirImovel(id) {
-    imoveis = imoveis.filter(imovel => imovel.id !== id);
-    salvarNoLocalStorage();
-    exibirImoveis();
-}
-
 document.addEventListener("DOMContentLoaded", exibirImoveis);
+
+
+console.log(imoveis[0].titulo);
+
