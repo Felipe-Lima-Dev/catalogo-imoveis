@@ -12,9 +12,6 @@ main {
 
 .card{
     margin: 10px;
-}
-
-.card-imovel1, .card-imovel2, .card-imovel3 {
     background-color: #e8a888;
     border: 1px solid #ccc;
     border-radius: 10px;
@@ -23,8 +20,8 @@ main {
     width: 300px;
     height: auto;
     overflow: hidden;
-    
 }
+
 
 .img {
     max-width: 100%;
