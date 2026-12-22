@@ -1,4 +1,4 @@
-let imoveis = [
+const imoveisIniciais = [
     {
         id: 1,
         titulo: "Apartamento Luxo",
