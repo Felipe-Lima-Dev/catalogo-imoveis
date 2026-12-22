@@ -1,3 +1,4 @@
+// array com os imoveis iniciais - fixos
 const imoveisIniciais = [
     {
         id: 1,
@@ -24,6 +25,18 @@ const imoveisIniciais = [
         imagem: "cobertura_moderna.jpg"
     }
 ];
+
+// carrega array de imoveis do localStorage ou o imoveisIniciais
+let imoveis = JSON.parse(localStorage.getItem("catalogoImoveis")) || imoveisIniciais
+
+// salva imoveis no localstorage
+function salvarImoveis(){
+    localStorage.setItem("catalogoImoveis", JSON.stringify(imoveis))
+}
+
+
+
+
 
 const form = document.querySelector("#formulario");
 
