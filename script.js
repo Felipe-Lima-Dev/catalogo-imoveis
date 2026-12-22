@@ -27,31 +27,21 @@ const imoveisIniciais = [
 ];
 
 // carrega array de imoveis do localStorage ou o imoveisIniciais
-let imoveis = JSON.parse(localStorage.getItem("catalogoImoveis")) || imoveisIniciais
+let imoveis = JSON.parse(localStorage.getItem("catalogoImoveis")) || imoveisIniciais;
 
 // salva imoveis no localstorage
 function salvarImoveis(){
-    localStorage.setItem("catalogoImoveis", JSON.stringify(imoveis))
+    localStorage.setItem("catalogoImoveis", JSON.stringify(imoveis));
 }
 
-
-
-
-
-const form = document.querySelector("#formulario");
-
- form.addEventListener("submit", function(event) {
-    event.preventDefault();
- });
-
-
+// função para exibir os imóveis
 function exibirImoveis() {
     const container = document.querySelector(".imoveis-container");
     container.innerHTML = "";
 
     imoveis.forEach(imovel => {
         const imovelDiv = document.createElement("div");
-        imovelDiv.classList.add("imovel");
+        imovelDiv.classList.add("imovel", "card");
 
         const imagem = document.createElement("img");
         imagem.src = imovel.imagem;
@@ -78,6 +68,29 @@ function exibirImoveis() {
         container.appendChild(imovelDiv);
     });
 }
+const form = document.querySelector("#formulario");
+
+ form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const urlImagem = document.querySelector("#imagem").value.trim();
+
+    const novoImovel = {
+        id: Date.now(),
+        titulo: document.querySelector("#titulo").value.trim(),
+        bairro: document.querySelector("#bairro").value.trim(),
+        preco: Number(document.querySelector("#preco").value.trim()),
+        quarto: Number(document.querySelector("#quarto").value.trim()),
+        imagem: urlImagem || "https://share.google/PpdgYzkNFNkhjgS22"
+    };
+
+    imoveis.push(novoImovel); 
+    salvarImoveis();
+    exibirImoveis();
+    form.reset();
+ });
+
+
 
 document.addEventListener("DOMContentLoaded", exibirImoveis);
 
